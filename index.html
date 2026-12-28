@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #160d19;
+  overflow: hidden;
+  color: pink;
+  font-family: Georgia, serif;
+}
+canvas {
+  width: 100%;
+  max-width: 600px;
+}
+</style>
+</head>
+<body>
+<canvas id="heart" width="600" height="600"></canvas>
+
+<script>
+const canvas = document.getElementById("heart");
+const ctx = canvas.getContext("2d");
+
+const words = [
+ "I love you", "Je t'aime", "أحبك",
+ "Te amo", "Ti amo", "Ich liebe dich",
+ "愛してる", "사랑해", "Я тебя люблю",
+ "Eu te amo", "Seni seviyorum", "我爱你",
+ "Σ' αγαπώ", "Ik hou van jou"
+];
+
+let t = 0;
+let points = [];
+
+for (let i = 0; i < 500; i++) {
+  let a = Math.PI * 2 * i / 500;
+  let x = 16 * Math.pow(Math.sin(a), 3);
+  let y = -(13 * Math.cos(a) - 5 * Math.cos(2*a)
+       - 2 * Math.cos(3*a) - Math.cos(4*a));
+  points.push({x: 300 + x*12, y: 300 + y*12});
+}
+
+function draw() {
+  ctx.clearRect(0, 0, 600, 600);
+
+  for (let i = 0; i < Math.min(t, points.length); i++) {
+    let p = points[i];
+    ctx.fillStyle = `hsl(${330 + i%30}, 90%, 70%)`;
+    ctx.font = "11px Georgia";
+    ctx.fillText(words[i % words.length], p.x, p.y);
+  }
+
+  if (t < points.length) t += 2;
+  else {
+    ctx.fillStyle = "#fff";
+    ctx.font = "22px Georgia";
+    ctx.textAlign = "center";
+    ctx.fillText("Forever ❤️", 300, 560);
+  }
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+</body>
+</html>
